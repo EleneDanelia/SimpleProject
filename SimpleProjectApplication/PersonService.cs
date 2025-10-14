@@ -20,7 +20,22 @@ namespace SimpleProject.Application
             var person = new Person(firstName, lastName, dateOfBirth);
                 return await _personRepository.AddAsync(person);
         }
-        
+        public async Task<bool> DeleteAsync(int Id)
+        { 
+            return await _personRepository.DeleteAsync(Id);
+        }
+        public async Task<Person?> GetByIdAsync(int Id)
+        { 
+        return await _personRepository.GetByIdAsync(Id);
+        }
+        public async Task<List<Person>> GetAllAsync()
+        {
+            return await _personRepository.GetAllAsync();
+        }
+        public async Task<bool> UpdateAsync(Person p)
+        { 
+        return await _personRepository.UpdateAsync(p);
+        }
     }
 
 
