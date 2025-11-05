@@ -22,6 +22,8 @@ namespace SimpleProject.API
             builder.Services.AddDbContext<DataContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<IPersonService, PersonService>();
             builder.Services.AddScoped<IPersonRepository, PersonRepository>();
+            builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+            builder.Services.AddScoped<ITaskService, TaskService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

@@ -9,9 +9,6 @@
         public bool IsCompleted { get; private set; }
         public int PersonId { get; private set; } //foreign key
         public Person Person { get; private set; }
-        public Task()
-        {
-        }
         public Task(int id, string title, string description, DateTime dueDate)
         {
             Id = id;
@@ -19,6 +16,13 @@
             Description = description;
             DueDate = dueDate;
             IsCompleted = false;
+        }
+
+        public Task(string title, string description, DateTime dueDate)
+        {
+            Title = title;
+            Description = description;
+            DueDate = dueDate;
         }
     }
 

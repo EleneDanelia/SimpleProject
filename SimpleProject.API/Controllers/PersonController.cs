@@ -28,7 +28,7 @@ namespace SimpleProject.API.Controllers
             var result = await _personService.DeleteAsync(Id);
             return Ok(result);
         }
-        [HttpGet("{ID}")]
+        [HttpGet("{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
             var result = await _personService.GetByIdAsync(Id);

@@ -8,7 +8,6 @@ namespace SimpleProjectInfrastructure.Configurations
         public void Configure(EntityTypeBuilder<SimpleProjectDomain.Task> builder)
         {
             builder.HasKey(t => t.Id);
-
             builder.Property(t => t.Title).IsRequired().HasMaxLength(200);
             builder.Property(t => t.Description).IsRequired(false).HasMaxLength(200);
             builder.Property(t => t.DueDate).IsRequired(false);
