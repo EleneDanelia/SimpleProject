@@ -1,4 +1,5 @@
-﻿using SimpleProject.Application.Interfaces;
+﻿using Microsoft.Extensions.Logging;
+using SimpleProject.Application.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,18 +10,19 @@ namespace SimpleProject.Application;
 
 public class TaskService:ITaskService
 {
-    public ITaskRepository _taskRepository;
-    public IPersonRepository _personRepository;
-
-    public TaskService(ITaskRepository taskRepository, IPersonRepository personRepository)
+    private readonly ITaskRepository _taskRepository;
+    private readonly IPersonRepository _personRepository;
+    private readonly ILogger<TaskService> _logger;
+    public TaskService(ITaskRepository taskRepository, IPersonRepository personRepository, ILogger<TaskService> logger)
     {
         _taskRepository = taskRepository;
         _personRepository = personRepository;
+        _logger = logger;
     }
 
     public async Task<bool> AddAsync(string title, string description, DateTime dueDate, int personId)
     {
-      var person= await _personRepository.GetAllAsync();
+      var person= await _personRepository.GetByIdAsync(personId);
         if (person == null)
         {
             return false;
@@ -31,6 +33,13 @@ public class TaskService:ITaskService
     }
     public async Task<bool> DeleteAsync(int Id)
     {
+        var task = await _taskRepository.GetByIdAsync(Id);
+        if (task == null)
+        {
+            _logger.LogError("No");
+            throw new Exception();
+
+        }
         return await _taskRepository.DeleteAsync(Id);
     }
 

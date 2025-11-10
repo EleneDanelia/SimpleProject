@@ -2,11 +2,6 @@
 using SimpleProject.Application.Interfaces;
 using SimpleProjectDomain;
 using SimpleProjectInfrastructure;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SimpleProject.Infrastructure.Repositories
 {
@@ -33,7 +28,7 @@ namespace SimpleProject.Infrastructure.Repositories
             }
             return true;
         }
-        
+
         public async Task<bool> DeleteAsync(int id)
         {
             var person = await _dbSet.FindAsync(id);
@@ -45,9 +40,9 @@ namespace SimpleProject.Infrastructure.Repositories
             {
                 _dbSet.Remove(person);
                 await _dbContext.SaveChangesAsync();
-               
+
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return false;
             }
@@ -60,15 +55,15 @@ namespace SimpleProject.Infrastructure.Repositories
             return await _dbSet.ToListAsync();
         }
 
-        public  async Task<Person?> GetByIdAsync(int id)
+        public async Task<Person?> GetByIdAsync(int id)
         {
             _dbSet.AsNoTracking();
-            return await _dbSet.FirstOrDefaultAsync(p=>p.Id==id);
+            return await _dbSet.FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<bool> UpdateAsync(Person p)
         {
-           _dbSet.Update(p);
+            _dbSet.Update(p);
             await _dbContext.SaveChangesAsync();
             return true;
         }

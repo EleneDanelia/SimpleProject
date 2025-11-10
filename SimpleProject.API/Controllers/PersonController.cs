@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using SimpleProject.Application.Interfaces;
 using SimpleProjectDomain;
 
@@ -10,40 +9,53 @@ namespace SimpleProject.API.Controllers
     public class PersonController : ControllerBase
     {
         private readonly IPersonService _personService;
-
-        public PersonController(IPersonService personService)
+        private readonly ILogger <PersonController> _logger;
+        public PersonController(IPersonService personService, ILogger<PersonController> logger)
         {
             _personService = personService;
+            _logger = logger;
         }
         [HttpPost]
         public async Task<IActionResult> AddPerson(string Name, string LastName, DateTime DateOfBirth)
         {
-
             var result = await _personService.AddAsync(Name, LastName, DateOfBirth);
             return Ok(result);
         }
         [HttpDelete]
         public async Task<IActionResult> DeletePerson(int Id)
         {
+           
             var result = await _personService.DeleteAsync(Id);
-            return Ok(result);
+            if (result)
+            {
+                return Ok();
+            }
+            return BadRequest();
         }
         [HttpGet("{Id}")]
         public async Task<IActionResult> GetById(int Id)
         {
+            _logger.LogInformation("GetByIdPerson method  has started");
             var result = await _personService.GetByIdAsync(Id);
+            if (result == null)
+            { 
+                return BadRequest();
+            }
             return Ok(result);
         }
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
+            _logger.LogInformation("GetAll method has started");
             var result = await _personService.GetAllAsync();
             return Ok(result);
         }
         [HttpPut]
         public async Task<IActionResult> Update(Person p)
         {
+            
             var result = await _personService.UpdateAsync(p);
+            
             return Ok(result);
         }
     }

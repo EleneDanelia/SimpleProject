@@ -19,6 +19,7 @@ namespace SimpleProject.API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddLogging();
             builder.Services.AddDbContext<DataContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<IPersonService, PersonService>();
             builder.Services.AddScoped<IPersonRepository, PersonRepository>();
