@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SimpleProject.Application;
+﻿using Microsoft.AspNetCore.Mvc;
 using SimpleProject.Application.Interfaces;
 using SimpleProject.Application.Models;
 
@@ -21,7 +19,7 @@ namespace SimpleProject.API.Controllers
         public async Task<IActionResult> AddTask(AddTaskRequestModel reuqest)
         {
             _logger.LogInformation("AddTask method  has started");
-            var result = await _taskService.AddAsync(reuqest.Title, reuqest.Description, reuqest.DueDate, reuqest.PersonId);
+            var result = await _taskService.AddAsync(reuqest);
             return Ok(result);
         }
         [HttpDelete]

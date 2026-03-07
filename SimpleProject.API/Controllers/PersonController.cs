@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SimpleProject.Application.Interfaces;
+using SimpleProject.Application.Models;
 using SimpleProjectDomain;
 
 namespace SimpleProject.API.Controllers
@@ -16,10 +17,12 @@ namespace SimpleProject.API.Controllers
             _logger = logger;
         }
         [HttpPost]
-        public async Task<IActionResult> AddPerson(string Name, string LastName, DateTime DateOfBirth)
+        public async Task<IActionResult> AddPerson(AddPersonRequestModel addPersonRequestModel, CancellationToken cancellationToken)
         {
-            var result = await _personService.AddAsync(Name, LastName, DateOfBirth);
+            var result = await _personService.AddAsync(addPersonRequestModel );
+   
             return Ok(result);
+          
         }
         [HttpDelete]
         public async Task<IActionResult> DeletePerson(int Id)
@@ -51,11 +54,11 @@ namespace SimpleProject.API.Controllers
             return Ok(result);
         }
         [HttpPut]
-        public async Task<IActionResult> Update(Person p)
+        public async Task<IActionResult> Update(UpdatePersonRequestModel p)
         {
-            
+            _logger.LogInformation("Update method has started");
             var result = await _personService.UpdateAsync(p);
-            
+           
             return Ok(result);
         }
     }

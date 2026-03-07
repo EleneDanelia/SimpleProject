@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using SimpleProject.Application.Interfaces;
+using SimpleProject.Application.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,14 +21,14 @@ public class TaskService:ITaskService
         _logger = logger;
     }
 
-    public async Task<bool> AddAsync(string title, string description, DateTime dueDate, int personId)
+    public async Task<bool> AddAsync(AddTaskRequestModel title, AddTaskRequestModel description, AddTaskRequestModel dueDate, AddTaskRequestModel personId)
     {
-      var person= await _personRepository.GetByIdAsync(personId);
+        var person = await _personRepository.GetByIdAsync(person.Id);
         if (person == null)
         {
             return false;
         }
-        var task = new SimpleProjectDomain.Task( title, description, dueDate);
+        var task = new SimpleProjectDomain.Task(AddTaskRequestModel.title, AddTaskRequestModel.description, AddTaskRequestModel.dueDate);
         var result= await _taskRepository.AddAsync(task);
          return result;
     }

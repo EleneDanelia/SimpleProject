@@ -49,22 +49,22 @@ namespace SimpleProject.Infrastructure.Repositories
             return true;
         }
 
-        public async Task<List<Person>> GetAllAsync()
+        public async Task<List<Person>> GetAllAsync(CancellationToken cancellationToken)
         {
             _dbSet.AsNoTracking();
-            return await _dbSet.ToListAsync();
+            return await _dbSet.ToListAsync(cancellationToken);
         }
 
-        public async Task<Person?> GetByIdAsync(int id)
+        public async Task<Person?> GetByIdAsync(int id, CancellationToken cancellationToken)
         {
             _dbSet.AsNoTracking();
-            return await _dbSet.FirstOrDefaultAsync(p => p.Id == id);
+            return await _dbSet.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
         }
 
-        public async Task<bool> UpdateAsync(Person p)
+        public async Task<bool> UpdateAsync(Person p, CancellationToken cancellationToken)
         {
             _dbSet.Update(p);
-            await _dbContext.SaveChangesAsync();
+            await _dbContext.SaveChangesAsync(cancellationToken);
             return true;
         }
     }
